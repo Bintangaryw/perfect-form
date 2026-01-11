@@ -1,13 +1,13 @@
 import { z } from "zod";
 
 export const basicFormSchema = z.object({
-    name: z.string().min(3, "Nama minimal 3 karakter!"),
-    email: z.string().email("Format email tidak valid!"),
+    name: z.string().min(3, "3 characters minimum!"),
+    email: z.string().email("Invalid email format!"),
     gender: z.enum(["male", "female"]).refine((val) => val, {
-        message: "Jenis kelamin wajib dipilih",
+        message: "Gender must be selected",
     }),
     agree: z.literal(true, {
-        message: "Anda harus menyetujui syarat dan ketentuan",
+        message: "You must agree to the terms and conditions",
     }),
 });
 
